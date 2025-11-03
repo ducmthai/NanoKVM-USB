@@ -5,6 +5,7 @@ import { KeyboardIcon } from 'lucide-react';
 import { Paste } from './paste.tsx';
 import { VirtualKeyboard } from './virtual-keyboard.tsx';
 import { KeyboardShortcutsMenu } from './shortcuts-menu.tsx';
+import { ClipboardHistory } from './clipboard-history';
 
 export const Keyboard = () => {
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
@@ -12,6 +13,7 @@ export const Keyboard = () => {
   const content = (
     <>
       <Paste />
+      <ClipboardHistory />
       <VirtualKeyboard />
       <KeyboardShortcutsMenu />
     </>

@@ -101,9 +101,11 @@ export const VirtualKeyboard = ({ isBigScreen }: KeyboardProps) => {
           modifiers.rightAlt = true;
           break;
         case 'MetaLeft':
+        case 'WinLeft':
           modifiers.leftWindows = true;
           break;
         case 'MetaRight':
+        case 'WinRight':
           modifiers.rightWindows = true;
           break;
         default:

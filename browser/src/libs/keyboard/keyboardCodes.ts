@@ -71,7 +71,7 @@ export const KeyboardCodes: Map<string, number> = new Map([
   ['F10', 67],
   ['F11', 68],
   ['F12', 69],
-  ['F13', 70],
+  ['F13', 104],
 
   ['PrintScreen', 70],
   ['ScrollLock', 71],

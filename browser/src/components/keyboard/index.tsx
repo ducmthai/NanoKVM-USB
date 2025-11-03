@@ -30,6 +30,7 @@ export const Keyboard = () => {
 
     if (controlKeys.has(event.key)) {
       pressedKeysRef.current.add(event.code);
+      await sendModifierOnly(event);
       return;
     }
 
@@ -41,9 +42,14 @@ export const Keyboard = () => {
     event.preventDefault();
     event.stopPropagation();
 
-    if (controlKeys.has(event.key) && lastKeyRef.current?.code === event.code) {
-      await sendKeyDown(lastKeyRef.current);
-
+    if (controlKeys.has(event.key)) {
+      pressedKeysRef.current.delete(event.code);
+      
+      // If this was the only key pressed, send it as a single keypress
+      if (lastKeyRef.current?.code === event.code && pressedKeysRef.current.size === 0) {
+        await sendKeyDown(lastKeyRef.current);
+      }
+      
       lastKeyRef.current = undefined;
       pressedKeysRef.current.clear();
     }
@@ -63,6 +69,12 @@ export const Keyboard = () => {
 
   async function sendKeyUp() {
     const modifiers = new Modifiers();
+    const keys = [0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
+    await device.sendKeyboardData(modifiers, keys);
+  }
+
+  async function sendModifierOnly(event: KeyboardEvent) {
+    const modifiers = getCtrl(event);
     const keys = [0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
     await device.sendKeyboardData(modifiers, keys);
   }

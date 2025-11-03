@@ -42,6 +42,7 @@ const en = {
       ctrlAltDel: 'Ctrl + Alt + Delete',
       ctrlD: 'Ctrl + D',
       winTab: 'Win + Tab',
+      clipboardHistory: 'Windows + V'
     },
     mouse: {
       cursor: {
